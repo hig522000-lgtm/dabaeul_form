@@ -555,6 +555,167 @@
       color: var(--muted);
     }
 
+    /* 제출 완료 화면: 폼을 숨기고 완료 화면만 보여줌 */
+    .wrap.done-mode .step { display: none !important; }
+    .wrap.done-mode .hero img { height: 110px; }
+    .done-head {
+      text-align: center;
+      padding: 14px 6px 6px;
+    }
+    .done-check {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 56px;
+    }
+    .card .done-head h2 {
+      font-size: 22px;
+      margin: 0 0 4px;
+    }
+    .card .done-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .order-no {
+      display: inline-block;
+      margin-top: 10px !important;
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fcfaf7;
+      font-size: 13px !important;
+      color: var(--muted) !important;
+    }
+    .order-no strong { color: var(--text); letter-spacing: 0.04em; }
+    .pay-box {
+      margin-top: 14px;
+      padding: 16px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      background: #fff8ec;
+      text-align: center;
+    }
+    .pay-label {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .pay-amount {
+      display: block;
+      margin: 2px 0 8px;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .pay-account {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .copy-btn {
+      margin-top: 10px;
+      padding: 8px 16px;
+      min-height: 40px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      box-shadow: none;
+    }
+    .pay-box .note-list {
+      text-align: left;
+      margin-top: 12px;
+    }
+    .copy-message {
+      min-height: 1em;
+      margin: 6px 0 0 !important;
+      font-size: 13px !important;
+      color: var(--accent) !important;
+    }
+    .edit-guide {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .edit-guide strong {
+      display: block;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .card .edit-guide p { margin: 4px 0 10px; font-size: 14px; color: var(--muted); }
+    .edit-main-btn {
+      width: 100%;
+      min-height: 50px;
+      font-size: 16px;
+    }
+    .result-details {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 12px;
+      background: #fcfaf7;
+    }
+    .result-details summary {
+      cursor: pointer;
+      padding: 12px 0;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--accent);
+      list-style-position: inside;
+    }
+    .result-details[open] { padding-bottom: 12px; }
+    .result-details .result-summary { margin-top: 0; }
+    .text-btn {
+      display: block;
+      margin: 14px auto 4px;
+      padding: 8px 10px;
+      min-height: 40px;
+      background: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      box-shadow: none;
+    }
+    .edit-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff3e6;
+      border: 1px solid var(--accent);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .edit-banner.active { display: flex; }
+    .edit-banner strong { color: var(--accent); }
+    .edit-banner button {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      min-height: 38px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      box-shadow: none;
+    }
+    .admin-area { margin-top: 16px; border-style: dashed; }
+    @media (min-width: 701px) {
+      .result-card { max-width: 620px; margin-left: auto; margin-right: auto; padding: 18px 22px; }
+    }
+
     @media (max-width: 700px) {
       body { padding: 6px; }
       .hero, .card { padding: 10px; }
@@ -566,6 +727,126 @@
       .photo-gallery img { height: 110px; }
       input, textarea, button { font-size: 16px; }
     }
+
+    /* ===== 위계 · 모바일 정리 ===== */
+    body { padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+    .wrap { max-width: 720px; }
+
+    /* 표지: 1단계에서는 크게, 이후에는 작게 */
+    .hero { padding: 14px; margin-bottom: 10px; }
+    .hero img { height: 200px; transition: height 0.2s ease; }
+    .wrap.compact-hero .hero img,
+    .wrap.done-mode .hero img { height: 0; margin-bottom: 0; }
+    .wrap.compact-hero .hero h1,
+    .wrap.done-mode .hero h1 { font-size: 18px; margin: 0; }
+    .wrap.compact-hero .hero .subtitle,
+    .wrap.done-mode .hero .subtitle { display: none; }
+
+    /* 진행 표시 */
+    .progress {
+      margin: 0 2px 10px;
+      scroll-margin-top: 10px;
+    }
+    .progress-text {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .progress-text strong { color: var(--accent); font-size: 16px; }
+    .progress-text span { color: var(--text); font-weight: 700; }
+    .progress-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      width: 14%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .wrap.done-mode .progress { display: none; }
+
+    /* 카드와 제목: 단계 제목이 가장 먼저 보이게 */
+    .card { padding: 16px; margin-bottom: 10px; border-radius: 14px; }
+    .card h2 { font-size: 20px; margin-bottom: 12px; letter-spacing: -0.01em; }
+
+    /* 질문(라벨)은 안내문보다 진하고 크게 */
+    .step > label,
+    .step .option label {
+      margin-top: 18px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .step > label + input,
+    .step > label + textarea { margin-top: 8px; }
+
+    /* 안내 박스는 보조 정보: 한 단계 낮게 */
+    .note {
+      background: #fbf6ef;
+      border-left-width: 3px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #4a3a2e;
+    }
+    .note strong:first-child { color: var(--accent); }
+
+    /* 하단 버튼: 다음(주)이 이전(보조)보다 강하게, 모바일에서 항상 손 닿는 위치 */
+    .step-actions {
+      margin: 18px -16px -16px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      bottom: 0;
+      z-index: 5;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
+    .card.step { overflow: visible; }  /* sticky 버튼이 동작하도록 */
+    .step-actions { border-radius: 0 0 14px 14px; }
+    .step-actions button { min-height: 50px; font-size: 16px; }
+    .step-actions button:last-child { flex: 2; max-width: none; }
+    .step-actions button:first-child:not(:last-child),
+    .step-actions > div:first-child { flex: 1; max-width: 120px; }
+    button.secondary {
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .step-actions button[type="submit"] { font-size: 17px; }
+
+    /* 선택 버튼 터치 영역 */
+    .set-option { padding: 12px 14px; min-height: 52px; font-weight: 400; box-shadow: none; }
+    .set-option.active { box-shadow: 0 0 0 2px var(--accent) inset; }
+
+    /* 선택 카드 안: 이름(주) > 설명(보조) */
+    .set-option > :not(img):not(.set-option-title) { font-weight: 400; }
+    .set-option span strong { font-weight: 700; color: var(--text); }
+    .set-option-title,
+    #lengthSets .set-option { font-size: 16px; font-weight: 800; color: var(--text); }
+    .set-option .set-option-title { font-size: 18px; margin: 4px 0 2px; color: var(--text); }
+    .set-option.active .set-option-title::after { content: ' ✓'; color: var(--accent); }
+    .set-option img { aspect-ratio: 1 / 1; }
+
+    @media (max-width: 700px) {
+      body { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+      .hero, .card { padding: 14px; }
+      .hero img { height: 160px; }
+      .card h2 { font-size: 19px; }
+      .step-actions { margin: 16px -14px -14px; padding-left: 14px; padding-right: 14px; }
+      .step-actions button:first-child:not(:last-child),
+      .step-actions > div:first-child { max-width: 96px; }
+      .set-option { padding: 12px; }
+      .pay-amount { font-size: 28px; }
+      .edit-banner { flex-direction: column; align-items: stretch; }
+      .edit-banner button { width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -575,6 +856,16 @@
       <h1>대바늘 만들기 대작전</h1>
       <p class="subtitle">대바늘 재료를 함께 공구하기 위해, 원하는 재료와 수량을 조사하는 설문입니다.</p>
     </section>
+
+    <div class="edit-banner" id="editBanner">
+      <span><strong>주문 수정 중</strong> · 주문번호 <span id="editBannerNo">-</span><br />마지막 단계에서 <strong>수정 완료</strong>를 누르면 반영돼요.</span>
+      <button type="button" id="cancelEditBtn">수정 취소</button>
+    </div>
+
+    <div class="progress" id="progress" aria-live="polite">
+      <div class="progress-text"><strong id="progressStep">1</strong> / 7 · <span id="progressLabel">기본 정보</span></div>
+      <div class="progress-bar"><span id="progressFill"></span></div>
+    </div>
 
     <section class="card step active" data-step="1">
       <h2>1. 기본 정보</h2>
@@ -632,7 +923,7 @@
       </div>
       <p class="small">예상 금액 = (세트별 목재 가격 합) + (연결부 개수 × 24,000원) + (케이블 기본/추가 가격) + 배송비 3,000원</p>
       <label for="setQty">총 몇 세트로 주문하실 건가요?</label>
-      <input id="setQty" name="setQty" type="number" min="1" step="1" placeholder="예: 2" />
+      <input id="setQty" name="setQty" type="number" inputmode="numeric" min="1" step="1" placeholder="예: 2" />
       <div class="step-actions">
         <button type="button" class="secondary prev-btn">이전</button>
         <button type="button" class="next-btn">다음</button>
@@ -661,7 +952,7 @@
     </section>
 
     <section class="card step" data-step="4">
-      <h2>3-1. 나무 종류 선택</h2>
+      <h2>4. 나무 종류 선택</h2>
       <p>각 세트별로 나무 종류를 선택해주세요.</p>
       <div class="note">
         💡 <strong>수강생을 위한 클래스 팁!</strong><br />
@@ -675,7 +966,7 @@
     </section>
 
     <section class="card step" data-step="5">
-      <h2>4. 연결부 선택</h2>
+      <h2>5. 연결부 선택</h2>
       <div class="note">
         <strong>안내</strong><br />
         연결부 수량은 선택한 나무 세트 수량과 같아야 합니다.<br />
@@ -689,7 +980,7 @@
         <img src="연결부/KakaoTalk_Photo_2026-07-27-13-50-04_보정.jpeg" alt="스테인리스 연결부 클로즈업" loading="lazy" />
       </div>
       <label for="connectorQty">연결부 개수를 입력해주세요.</label>
-      <input id="connectorQty" name="connectorQty" type="number" min="0" step="1" placeholder="예: 1" />
+      <input id="connectorQty" name="connectorQty" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 1" />
       <div class="step-actions">
         <button type="button" class="secondary prev-btn">이전</button>
         <button type="button" class="next-btn">다음</button>
@@ -697,7 +988,7 @@
     </section>
 
     <section class="card step" data-step="6">
-      <h2>5. 케이블 선택</h2>
+      <h2>6. 케이블 선택</h2>
       <p>케이블 기본 3개: 20,000원</p>
       <p>추가 케이블: 7,000원</p>
       <p>스위블 제품이며, 치아오구 케이블처럼 금속와이어에 코팅이 된 형식입니다.</p>
@@ -707,12 +998,12 @@
         <div class="option">
           <strong>기본 3개 세트</strong>
           <label for="cableBaseQty">개수 입력</label>
-          <input id="cableBaseQty" name="cableBaseQty" type="number" min="0" step="1" placeholder="예: 1" />
+          <input id="cableBaseQty" name="cableBaseQty" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 1" />
         </div>
         <div class="option">
           <strong>추가 케이블</strong>
           <label for="cableExtraQty">추가 구매 수량</label>
-          <input id="cableExtraQty" name="cableExtraQty" type="number" min="0" step="1" placeholder="예: 2" />
+          <input id="cableExtraQty" name="cableExtraQty" type="number" inputmode="numeric" min="0" step="1" placeholder="예: 2" />
         </div>
       </div>
       <label for="cableLength">케이블 길이를 적어주세요.</label>
@@ -724,7 +1015,7 @@
     </section>
 
     <section class="card step" data-step="7">
-      <h2>6. 기타 의견</h2>
+      <h2>7. 기타 의견</h2>
       <p>추가로 원하는 사항이 있으면 적어주세요.</p>
       <textarea name="memo" placeholder="예: 원하는 길이, 색상, 추가 요청 사항"></textarea>
       <div class="note">
@@ -751,18 +1042,48 @@
       </div>
       <div class="step-actions">
         <button type="button" class="secondary prev-btn">이전</button>
-        <button type="submit">제출</button>
+        <button type="submit">제출하기</button>
       </div>
     </section>
 
     <section class="card result-card" id="resultCard">
-      <h2>제출 결과</h2>
-      <p id="resultMessage">아직 제출된 내용이 없습니다.</p>
-      <div id="resultSummary" class="result-summary"></div>
-      <p class="small">기존 제출을 바꾸려면 아래 버튼을 누르세요.</p>
-      <div class="result-actions">
-        <button type="button" class="edit-btn" id="editCurrentBtn">현재 제출 수정</button>
+      <div class="done-head">
+        <div class="done-check">✓</div>
+        <h2 id="resultTitle">제출이 완료되었어요</h2>
+        <p id="resultMessage" class="done-sub">아직 제출된 내용이 없습니다.</p>
+        <p class="order-no">주문번호 <strong id="orderNoText">-</strong></p>
       </div>
+
+      <div class="pay-box">
+        <span class="pay-label">입금하실 금액 (배송비 3,000원 포함)</span>
+        <strong class="pay-amount" id="payAmount">0원</strong>
+        <div class="pay-account">카카오뱅크 3333338804835 (닉트)</div>
+        <button type="button" class="copy-btn" id="copyAccountBtn">계좌번호 복사</button>
+        <p class="copy-message" id="copyMessage"></p>
+        <ul class="note-list">
+          <li><strong>입금자명</strong>: 1번에 적어주신 이름(닉네임)으로 입금해 주세요.</li>
+          <li><strong>관부가세</strong>: 주문 금액에 따라 8~10% 정도가 별도로 부과돼요. 카카오톡 단체방에서 다시 안내드릴게요.</li>
+        </ul>
+      </div>
+
+      <div class="edit-guide">
+        <strong>내용을 바꾸고 싶으신가요?</strong>
+        <p>다시 제출하지 말고 아래 버튼으로 수정해 주세요. 같은 주문번호로 내용만 바뀌어요.</p>
+        <button type="button" class="edit-main-btn" id="editCurrentBtn">주문 수정하기</button>
+      </div>
+
+      <details class="result-details">
+        <summary>제출한 내용 자세히 보기</summary>
+        <div id="resultSummary" class="result-summary"></div>
+      </details>
+
+      <button type="button" class="text-btn" id="newOrderBtn">다른 사람 주문을 따로 새로 넣을게요</button>
+
+    </section>
+
+    <section class="card admin-area" id="adminArea" hidden>
+      <h2>관리자 메뉴</h2>
+      <p class="small">이 기기에서 제출된 내역만 보여요. 전체 주문은 구글 시트에서 확인하세요.</p>
       <button type="button" class="download-btn" id="downloadBtn">엑셀로 다운로드</button>
       <div class="reset-box">
         <strong>결과 초기화</strong>
@@ -795,9 +1116,31 @@
     const ADMIN_PASSWORD = 'coca';
     const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbybRdwXmqE73sVeOivtqH3MCWPjfx1v5kvcFYMxgoInKDBK03ZmhKKDkbdAOF1RUttTpA/exec';
 
+    const IS_ADMIN = new URLSearchParams(window.location.search).has('wood');
+    const editBanner = document.getElementById('editBanner');
+    const editBannerNo = document.getElementById('editBannerNo');
+    const adminArea = document.getElementById('adminArea');
+
+    // 주문번호: 날짜(MMDD) + 헷갈리지 않는 문자 4개. 수정해도 그대로 유지됨
+    function generateOrderId() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const now = new Date();
+      const datePart = `${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+      let randomPart = '';
+      for (let i = 0; i < 4; i += 1) {
+        randomPart += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return `${datePart}-${randomPart}`;
+    }
+
     function sendToGoogleSheet(data, priceSummary) {
       if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL.includes('여기에')) return;
+      const editCount = data.editCount || 0;
+      const status = editCount > 0 ? `수정 ${editCount}회` : '신규';
+      const orderTag = `[주문번호 ${data.orderId} · ${status}]`;
       const payload = {
+        orderId: data.orderId,
+        status,
         submittedAt: data.submittedAt,
         name: data.name,
         setQty: data.setQty,
@@ -815,7 +1158,8 @@
         subtotal: priceSummary.subtotal,
         shippingFee: priceSummary.shippingFee,
         totalPrice: priceSummary.totalPrice,
-        memo: data.memo
+        // 시트에 별도 열이 없어도 주문번호/수정 여부가 보이도록 기타 의견 앞에 붙임
+        memo: data.memo ? `${orderTag} ${data.memo}` : orderTag
       };
       fetch(GOOGLE_SHEET_URL, {
         method: 'POST',
@@ -836,11 +1180,11 @@
     ];
 
     const woodOptions = [
-      { value: '흑단', label: '흑단 (Ebony)', note: `<strong>외적 특징</strong>: 옻칠을 한 듯 깊고 진한 검은색이 특징입니다. 나무에 따라 정갈한 순검정부터 짙은 브라운/회색 결이 섞인 패턴을 띱니다.<br /><strong>희소성</strong>: ★★☆☆☆ (고가 특수목 중에서는 비교적 구하기 쉬운 편이나, 연륜이 오래된 정품 에보니는 점차 귀해지고 있습니다.)<br /><strong>강도 및 무름</strong>: 매우 단단함. 조직이 촘촘하고 매우 무거워 물에 가라앉습니다.<br /><strong>대바늘로 만들었을 때</strong><br />• 표면을 연마할수록 과일 껍질처럼 미끄러지듯 단단하고 매끄러운 촉감이 납니다.<br />• 얇은 바늘(2~3mm)로 깎아도 잘 부러지지 않고 형태 유지가 뛰어납니다.<br />• 어두운 색상 덕분에 밝은색 실을 걸어 뜰 때 코가 눈에 아주 잘 띄는 장점이 있습니다.`, image: '나무/나무 종류/흑단/KakaoTalk_Photo_2026-07-24-11-22-38 001.jpeg' },
+      { value: '흑단', label: '흑단 (Ebony)', note: `<strong>외적 특징</strong>: 옻칠을 한 듯 깊고 진한 검은색이 특징입니다. 나무에 따라 정갈한 순검정부터 짙은 브라운/회색 결이 섞인 패턴을 띱니다.<br /><strong>희소성</strong>: ★★☆☆☆ (고가 특수목 중에서는 비교적 구하기 쉬운 편이나, 연륜이 오래된 정품 에보니는 점차 귀해지고 있습니다.)<br /><strong>강도 및 무름</strong>: 매우 단단함. 조직이 촘촘하고 매우 무거워 물에 가라앉습니다.<br /><strong>대바늘로 만들었을 때</strong><br />• 표면을 연마할수록 과일 껍질처럼 미끄러지듯 단단하고 매끄러운 촉감이 납니다.<br />• 얇은 바늘(2~3mm)로 깎아도 잘 부러지지 않고 형태 유지가 뛰어납니다.<br />• 어두운 색상 덕분에 밝은색 실을 걸어 뜰 때 코가 눈에 아주 잘 띄는 장점이 있습니다.`, image: '나무/나무 종류/흑단/흑단_대표.jpg' },
       { value: '녹단', label: '녹단 (Palo Santo / 파로산토)', note: `<strong>외적 특징</strong>: 깎아낸 직후에는 황록색이나 갈색을 띠지만, 햇빛(UV)을 받으면 점차 짙은 올리브 녹색으로 변하는 신비로운 목재입니다.<br /><strong>희소성</strong>: ★★★☆☆ (남미산 고급 향목으로 멸종위기종 관리 항목에 들어가 있어 수입량이 제한적입니다.)<br /><strong>강도 및 무름</strong>: 기름지고 무른 편입니다. 자체 유분(천연 오일)을 대량 함유하고 있어, 얇은 바늘을 가공할 때는 힘 조절이 필요합니다.<br /><strong>대바늘로 만들었을 때</strong><br />• 천연 향기: 가공할 때와 완성 후에도 아로마 테라피 같은 특유의 스파이시하고 달콤한 나무 향이 납니다.<br />• 자체 오일 성분 덕분에 별도의 화학 마감을 강하게 하지 않아도 자연스러운 광택이 나며, 실과의 마찰력이 아주 부드럽습니다.<br />• 시간이 지나면서 바늘 색상이 녹색으로 변하는 과정을 보는 즐거움이 있습니다.`, image: '나무/나무 종류/녹단/KakaoTalk_Photo_2026-07-17-17-05-50 001.jpeg' },
       { value: '혈단', label: '혈단 (Bloodwood)', note: `<strong>외적 특징</strong>: 붉은 피처럼 강렬하고 선명한 크림슨 레드(진홍색)를 띱니다. 변색이 적고 빛깔이 매우 화려합니다.<br /><strong>희소성</strong>: ★★☆☆☆ (특수목 시장에서 구하기 아주 어렵지는 않으나, 색감이 고른 고품질 목재는 희소합니다.)<br /><strong>강도 및 무름</strong>: 매우 단단하고 질김. 결이 단단하여 샌딩 및 칼질 가공 시 손이 많이 갑니다.<br /><strong>대바늘로 만들었을 때</strong><br />• 색감이 화려하여 시각적 만족도가 매우 높습니다. 수강생 만족도가 높은 대표적 수종입니다.<br />• 조직이 짱짱해서 바늘 끝(Tip)을 매우 정교하고 뾰족하게 가공하기에 유리합니다.<br />• 무게감이 적당히 있어 안정적인 뜨개질감을 선사합니다.`, image: '나무/나무 종류/혈단/KakaoTalk_Photo_2026-07-17-17-05-52 010.jpeg' },
       { value: '스네이크 우드', label: '스네이크 우드 (Snakewood)', note: `<strong>외적 특징</strong>: 붉은갈색 바탕에 뱀껍질을 똑같이 닮은 얼룩덜룩한 검은 패턴이 선명하게 나타납니다.<br /><strong>희소성</strong>: ★★★★★ (세계에서 가장 귀하고 비싼 목재 중 하나입니다. 특유의 뱀 무늬가 선명하게 나온 부분은 극소량입니다.)<br /><strong>강도 및 무름</strong>: 극도로 단단함 (초고밀도). 유리처럼 단단하고 치밀한 조직을 가지고 있습니다.<br /><strong>대바늘로 만들었을 때</strong><br />• 압도적인 화려함과 존재감을 자랑합니다.<br />• 표면이 도자기처럼 깨끗하고 반짝이게 마감되며, 마찰 저항이 극도로 적어 실이 부드럽게 넘어갑니다.<br />• 다만 목재 자체가 매우 까다로워 수강생들이 깎을 때 쪼개지지 않도록 정밀한 기술이 필요합니다.`, image: '나무/나무 종류/스네이크우드/IMG_6210.jpeg' },
-      { value: '자단', label: '자단 (자유리 / Zǐyóulí)', note: `<strong>외적 특징</strong>: 하이난 황화리 중에서도 유분이 가장 풍부한 최상급 품종으로, 깊은 <strong>자주색·붉은 자색</strong>을 띠며 사포질할 때 나오는 가루조차 보랏빛일 정도로 독보적인 색과 광택을 자랑합니다.<br /><strong>희소성</strong>: ★★★★★ (하이난의 특정 산악 지대에서만 자라며, 원목 자원이 거의 고갈되어 황화리 중 '왕 중의 왕'으로 불리는 극희귀 수종입니다.)<br /><strong>강도 및 무름</strong>: 매우 단단함. 유분이 매우 풍부해 밀도와 비중이 높고, 물에 가라앉을 정도로 묵직합니다.<br /><strong>대바늘로 만들었을 때</strong><br />• 촘촘하고 유려한 나뭇결이 흘러 인위적으로 흉내 내기 힘든 고급스럽고 차분한 무늬를 보여줍니다.<br />• 손때가 탈수록 유분이 표면으로 올라와 시간이 지날수록 더 깊고 은은한 광택이 납니다.<br />• 중국 황실 가구에도 쓰였던 최고급 명목으로, 소장 가치가 매우 높은 프리미엄 수종입니다.`, image: '나무/나무 종류/자단/자단_확대.jpeg' },
+      { value: '자단', label: '자단 (자유리 / Zǐyóulí)', note: `<strong>외적 특징</strong>: 하이난 황화리 중에서도 유분이 가장 풍부한 최상급 품종으로, 깊은 <strong>자주색·붉은 자색</strong>을 띠며 사포질할 때 나오는 가루조차 보랏빛일 정도로 독보적인 색과 광택을 자랑합니다.<br /><strong>희소성</strong>: ★★★★★ (하이난의 특정 산악 지대에서만 자라며, 원목 자원이 거의 고갈되어 황화리 중 '왕 중의 왕'으로 불리는 극희귀 수종입니다.)<br /><strong>강도 및 무름</strong>: 매우 단단함. 유분이 매우 풍부해 밀도와 비중이 높고, 물에 가라앉을 정도로 묵직합니다.<br /><strong>대바늘로 만들었을 때</strong><br />• 촘촘하고 유려한 나뭇결이 흘러 인위적으로 흉내 내기 힘든 고급스럽고 차분한 무늬를 보여줍니다.<br />• 손때가 탈수록 유분이 표면으로 올라와 시간이 지날수록 더 깊고 은은한 광택이 납니다.<br />• 중국 황실 가구에도 쓰였던 최고급 명목으로, 소장 가치가 매우 높은 프리미엄 수종입니다.`, image: '나무/나무 종류/자단/자단_대표.jpg' },
       { value: '핑크 아이보리', label: '핑크 아이보리 (Pink Ivory)', note: `<strong>외적 특징</strong>: '분홍빛 코끼리 이빨'이라는 이름처럼 상아나 화장품이 연상되는 밝은 핑크색부터 밝은 자줏빛을 띱니다.<br /><strong>희소성</strong>: ★★★★☆ (아프리카 신성한 나무로 불리며, 선명하고 고른 핑크색을 띠는 심재는 수량 확보가 어렵습니다.)<br /><strong>강도 및 무름</strong>: 매우 단단함. 상아(Ivory)라는 이름처럼 단단하고 묵직합니다.<br /><strong>대바늘로 만들었을 때</strong><br />• 희귀한 핑크빛 나무라는 유니크함 덕분에 여성 수강생 및 프리미엄 소장용으로 인기가 극대화되는 수종입니다.<br />• 조직이 부드럽게 치밀하여 깎았을 때 단면이 대단히 고르고 부드럽습니다.<br />• 바늘로 만들었을 때 손에 닿는 느낌이 부드러우면서도 강도가 뛰어나 오랫동안 변형 없이 사용할 수 있습니다.`, image: '나무/나무 종류/핑크아이보리/KakaoTalk_Photo_2026-07-17-17-05-51 007.jpeg' }
     ];
 
@@ -899,10 +1243,21 @@
     }
 
     function showStep(index) {
+      const changed = index !== currentStep;
       steps.forEach((step, stepIndex) => {
         step.classList.toggle('active', stepIndex === index);
       });
       currentStep = index;
+      const title = steps[index].querySelector('h2')?.textContent.replace(/^\d+\.\s*/, '') || '';
+      document.getElementById('progressStep').textContent = index + 1;
+      document.getElementById('progressLabel').textContent = title;
+      document.getElementById('progressFill').style.width = `${((index + 1) / steps.length) * 100}%`;
+      // 1단계 이후에는 표지를 작게 줄여 질문이 먼저 보이게
+      form.classList.toggle('compact-hero', index > 0);
+      // 단계를 넘기면 새 단계의 맨 위부터 보이게
+      if (changed) {
+        document.getElementById('progress').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function normalizeSelections(values, size) {
@@ -962,7 +1317,10 @@
       currentResultIndex = resultIndex;
       const setLines = data.sets.map((set, index) => `세트 ${index + 1}: ${set.lengthLabel} / ${set.woodLabel}`).join('<br />');
       const priceSummary = buildPriceSummary(data);
-      resultMessage.textContent = `${data.name || '이름 미입력'}님이 제출하신 내용입니다.`;
+      resultMessage.textContent = `${data.name || '이름 미입력'}님, 아래 금액을 입금해 주세요.`;
+      document.getElementById('resultTitle').textContent = data.editCount ? '수정이 완료되었어요' : '제출이 완료되었어요';
+      document.getElementById('orderNoText').textContent = data.orderId || '-';
+      document.getElementById('payAmount').textContent = formatPrice(priceSummary.totalPrice);
       resultSummary.innerHTML = `
         <div class="result-row">
           <strong>기본 정보</strong>
@@ -981,29 +1339,40 @@
           <p>연결부: ${data.connectorQty}개<br />케이블 기본: ${data.cableBaseQty}개 / 추가: ${data.cableExtraQty}개<br />길이: ${data.cableLength || '미입력'}</p>
         </div>
         <div class="result-row">
-          <strong>입금 안내</strong>
-          <ul class="note-list">
-            <li><strong>입금 계좌</strong>: 카카오뱅크 3333338804835 (닉트)</li>
-            <li><strong>입금 금액</strong>: 위 총 입금 금액(배송비 3,000원 포함)</li>
-            <li><strong>입금자명</strong>: 1번에 기입하신 이름(닉네임)으로 입금해주세요.</li>
-            <li><strong>관부가세</strong>: 각자 주문하신 금액에 따라 8~10% 정도가 별도로 부과됩니다. 자세한 내용은 카카오톡 단체방에서 설명드릴게요.</li>
-          </ul>
-        </div>
-        <div class="result-row">
           <strong>기타 의견</strong>
           <p>${data.memo || '없음'}</p>
         </div>
       `;
-      const editCurrentBtn = document.getElementById('editCurrentBtn');
-      if (editCurrentBtn) {
-        editCurrentBtn.style.display = 'inline-flex';
-      }
+      showDoneView();
+    }
+
+    // 완료 화면: 폼 단계를 숨기고 결과만 보여줌 (다시 제출 버튼이 안 보이게)
+    function showDoneView() {
+      form.classList.add('done-mode');
+      editBanner.classList.remove('active');
       resultCard.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 입력 화면: 완료 화면을 숨기고 1단계부터
+    function showFormView() {
+      form.classList.remove('done-mode');
+      resultCard.classList.remove('active');
+      showStep(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetFormInputs() {
+      form.reset();
+      setQtyInput.value = 1;
+      selectedLengths = [];
+      selectedWoodTypes = [];
+      renderSetSelectors();
     }
 
     function updateSubmitButton() {
       if (submitBtn) {
-        submitBtn.textContent = editingIndex === null ? '제출' : '수정 완료';
+        submitBtn.textContent = editingIndex === null ? '제출하기' : '수정 완료';
         submitBtn.disabled = false;
       }
     }
@@ -1028,16 +1397,37 @@
       if (!target) return;
 
       editingIndex = index;
+      currentResultIndex = index;
       populateFormFromData(target);
-      resultMessage.textContent = '기존 주문을 수정하고 있습니다.';
-      resultCard.classList.add('active');
-      renderResult(target, index);
-      renderHistory(savedResults);
+      showFormView();
+      editBannerNo.textContent = target.orderId || '-';
+      editBanner.classList.add('active');
       updateSubmitButton();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      const savedResults = JSON.parse(localStorage.getItem('dabaeul-order-results') || '[]');
+      editingIndex = null;
+      updateSubmitButton();
+      if (currentResultIndex !== null && savedResults[currentResultIndex]) {
+        renderResult(savedResults[currentResultIndex], currentResultIndex);
+      } else {
+        editBanner.classList.remove('active');
+        showFormView();
+      }
+    }
+
+    function startNewOrder() {
+      const ok = window.confirm('이미 제출한 주문이 있어요.\n내 주문을 고치려면 [취소] 후 "주문 수정하기"를 눌러주세요.\n\n다른 사람 주문을 새로 따로 넣을까요?');
+      if (!ok) return;
+      editingIndex = null;
+      resetFormInputs();
+      updateSubmitButton();
+      showFormView();
     }
 
     function renderHistory(results) {
+      if (!IS_ADMIN) return;
       if (!results.length) {
         historyList.innerHTML = '<p>아직 제출된 내역이 없습니다.</p>';
         return;
@@ -1066,7 +1456,16 @@
 
     function loadSavedResult() {
       const savedResults = JSON.parse(localStorage.getItem('dabaeul-order-results') || '[]');
-      if (!savedResults.length) return [];
+      if (!savedResults.length) {
+        renderHistory(savedResults);
+        return [];
+      }
+
+      let changed = false;
+      savedResults.forEach((item) => {
+        if (!item.orderId) { item.orderId = generateOrderId(); changed = true; }
+      });
+      if (changed) localStorage.setItem('dabaeul-order-results', JSON.stringify(savedResults));
 
       const latest = savedResults[savedResults.length - 1];
       renderResult(latest, savedResults.length - 1);
@@ -1083,10 +1482,12 @@
       localStorage.removeItem('dabaeul-order-results');
       adminPasswordInput.value = '';
       resetMessage.textContent = '제출 내역이 초기화되었습니다.';
-      resultMessage.textContent = '아직 제출된 내용이 없습니다.';
-      resultSummary.innerHTML = '';
       historyList.innerHTML = '<p>아직 제출된 내역이 없습니다.</p>';
-      resultCard.classList.add('active');
+      currentResultIndex = null;
+      editingIndex = null;
+      updateSubmitButton();
+      resetFormInputs();
+      showFormView();
     }
 
     function downloadExcel() {
@@ -1096,12 +1497,13 @@
         return;
       }
 
-      const header = ['이름', '제출시간', '세트 수량', '세트별 길이/나무', '세트별 가격', '연결부 수량', '연결부 가격', '케이블 기본', '케이블 추가', '케이블 가격', '케이블 길이', '상품 합계', '배송비', '총 입금 금액', '입금 계좌', '기타 의견'];
+      const header = ['주문번호', '이름', '제출시간', '세트 수량', '세트별 길이/나무', '세트별 가격', '연결부 수량', '연결부 가격', '케이블 기본', '케이블 추가', '케이블 가격', '케이블 길이', '상품 합계', '배송비', '총 입금 금액', '입금 계좌', '기타 의견'];
       const rows = results.map((item) => {
         const setDetails = item.sets.map((set, index) => `세트${index + 1}:${set.lengthLabel}/${set.woodValue || set.woodLabel}`).join(' | ');
         const priceDetails = item.sets.map((set, index) => `세트${index + 1}:${formatPrice(typeof set.setPrice === 'number' ? set.setPrice : getSetPrice(set.lengthValue, set.woodValue))}`).join(' | ');
         const priceSummary = buildPriceSummary(item);
         return [
+          item.orderId || '',
           item.name || '미입력',
           formatDate(item.submittedAt),
           item.setQty,
@@ -1178,25 +1580,29 @@
 
       if (editingIndex !== null && savedResults[editingIndex]) {
         const savedIndex = editingIndex;
+        const previous = savedResults[editingIndex];
+        data.orderId = previous.orderId || generateOrderId();
+        data.editCount = (previous.editCount || 0) + 1;
+        data.firstSubmittedAt = previous.firstSubmittedAt || previous.submittedAt;
         savedResults[editingIndex] = data;
         localStorage.setItem('dabaeul-order-results', JSON.stringify(savedResults));
-        renderResult(data, savedIndex);
-        renderHistory(savedResults);
         sendToGoogleSheet(data, buildPriceSummary(data));
         editingIndex = null;
         updateSubmitButton();
-        resultMessage.textContent = '주문이 수정되었습니다.';
-        resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        renderResult(data, savedIndex);
+        renderHistory(savedResults);
         return;
       }
 
+      data.orderId = generateOrderId();
+      data.editCount = 0;
+      data.firstSubmittedAt = data.submittedAt;
       const results = saveResult(data);
-      renderResult(data, results.length - 1);
-      renderHistory(results);
       sendToGoogleSheet(data, buildPriceSummary(data));
       editingIndex = null;
       updateSubmitButton();
-      resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      renderResult(data, results.length - 1);
+      renderHistory(results);
     });
 
     document.querySelectorAll('.next-btn').forEach((btn) => {
@@ -1259,6 +1665,36 @@
         startEdit(currentResultIndex);
       }
     });
+
+    document.getElementById('cancelEditBtn').addEventListener('click', cancelEdit);
+    document.getElementById('newOrderBtn').addEventListener('click', startNewOrder);
+
+    document.getElementById('copyAccountBtn').addEventListener('click', () => {
+      const account = '3333338804835';
+      const copyMessage = document.getElementById('copyMessage');
+      const done = () => { copyMessage.textContent = '계좌번호를 복사했어요.'; };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(account).then(done).catch(() => fallbackCopy(account, done));
+      } else {
+        fallbackCopy(account, done);
+      }
+    });
+
+    function fallbackCopy(text, done) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* 복사 실패 시 무시 */ }
+      document.body.removeChild(temp);
+    }
+
+    if (IS_ADMIN) {
+      adminArea.hidden = false;
+    }
 
     historyList.addEventListener('click', (event) => {
       const editButton = event.target.closest('.edit-btn');
