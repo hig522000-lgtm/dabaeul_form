@@ -868,6 +868,243 @@
       .edit-banner { flex-direction: column; align-items: stretch; }
       .edit-banner button { width: 100%; }
     }
+
+    /* ===== 나무 선택: 세트 탭 + 카드 + 자세히 보기 창 ===== */
+    .caution-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fdecea;
+      color: #b3261e;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      vertical-align: middle;
+    }
+    .set-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin: 12px 0 8px;
+      padding: 2px;
+      scrollbar-width: none;
+      scroll-margin-top: 70px;
+    }
+    .set-tabs::-webkit-scrollbar { display: none; }
+    .set-tab {
+      flex: 0 0 auto;
+      min-width: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+      padding: 8px 12px;
+      min-height: 54px;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: none;
+      text-align: left;
+    }
+    .set-tab-no { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .set-tab-val { font-size: 14px; font-weight: 800; }
+    .set-tab:not(.done) .set-tab-val { color: #b9a58e; font-weight: 600; }
+    .set-tab.done .set-tab-val { color: var(--accent); }
+    .set-tab.active {
+      border-color: var(--accent);
+      background: #fff3e6;
+      box-shadow: 0 0 0 1px var(--accent) inset;
+    }
+    .wood-set-info {
+      margin: 10px 0 10px !important;
+      font-size: 14px !important;
+      color: var(--muted) !important;
+    }
+    .wood-set-info strong { color: var(--text); }
+    .wood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .wood-card {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .wood-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent) inset;
+      background: #fff8ef;
+    }
+    .wood-pick {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1px;
+      padding: 0 0 8px;
+      min-height: 0;
+      background: none;
+      color: var(--text);
+      border-radius: 0;
+      box-shadow: none;
+      text-align: left;
+      font-weight: 400;
+    }
+    .wood-thumb {
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      background: #f5efe7;
+      margin-bottom: 8px;
+    }
+    .wood-card.active .wood-thumb { margin: 2px 2px 8px; border-radius: 12px 12px 0 0; overflow: hidden; }
+    .wood-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .wood-check {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 30px;
+      text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+    .wood-name { padding: 0 10px; font-size: 17px; font-weight: 800; line-height: 1.3; }
+    .wood-en { padding: 0 10px; font-size: 12px; color: var(--muted); }
+    .wood-price { padding: 0 10px; margin-top: 4px; font-size: 15px; font-weight: 800; color: var(--accent); }
+    .wood-pick .caution-badge { align-self: flex-start; margin: 4px 10px 0; }
+    .wood-summary { padding: 0 10px; margin-top: 6px; font-size: 13px; line-height: 1.45; color: #5f4b35; }
+    .wood-more {
+      margin: 0 8px 8px;
+      padding: 6px 8px;
+      min-height: 40px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #fcfaf7;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: none;
+    }
+
+    body.sheet-open { overflow: hidden; }
+    .sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet[hidden] { display: none; }
+    .sheet-backdrop { position: absolute; inset: 0; background: rgba(30, 20, 12, 0.55); }
+    .sheet-panel {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      max-height: 92dvh;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border-radius: 18px 18px 0 0;
+      overflow: hidden;
+      animation: sheetUp 0.22s ease;
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(40px); }
+      to { transform: none; }
+    }
+    .sheet-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 14px; }
+    .sheet-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text);
+      font-size: 16px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.25);
+    }
+    .gallery-wrap { position: relative; }
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      background: #f5efe7;
+    }
+    .gallery::-webkit-scrollbar { display: none; }
+    .gallery img {
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      scroll-snap-align: start;
+      display: block;
+    }
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 22px;
+      line-height: 1;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.25);
+    }
+    .gallery-nav[hidden] { display: none; }
+    .gallery-nav.prev { left: 10px; }
+    .gallery-nav.next { right: 10px; }
+    .gallery-dots { display: flex; justify-content: center; gap: 6px; min-height: 8px; margin-top: 10px; }
+    .gallery-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+    .gallery-dots span.active { background: var(--accent); width: 18px; border-radius: 4px; }
+    .sheet-body h3 { margin: 10px 16px 2px; font-size: 22px; color: var(--text); }
+    .sheet-body h3 small { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 4px; }
+    .sheet-meta { margin: 0 16px 10px; font-size: 17px; font-weight: 800; color: var(--accent); }
+    .sheet-note {
+      margin: 0 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      line-height: 1.75;
+      color: #4a3a2e;
+    }
+    .sheet-note strong { color: var(--text); }
+    .sheet-note .caution-text { color: #b3261e; font-weight: 700; }
+    .sheet-foot {
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .sheet-foot button { width: 100%; min-height: 52px; font-size: 16px; }
+
+    @media (min-width: 701px) {
+      .wood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .sheet { align-items: center; padding: 20px; }
+      .sheet-panel { border-radius: 18px; max-height: 88vh; }
+    }
   </style>
 </head>
 <body>
@@ -974,7 +1211,7 @@
 
     <section class="card step" data-step="4">
       <h2>4. 나무 종류 선택</h2>
-      <p>각 세트별로 나무 종류를 선택해주세요.</p>
+      <p>세트마다 나무를 하나씩 골라주세요. 카드를 누르면 선택되고, <strong>자세히 보기</strong>에서 사진과 설명을 더 볼 수 있어요.</p>
       <div class="note">
         💡 <strong>수강생을 위한 클래스 팁!</strong><br />
         단단한 나무일수록 다듬는 데 시간과 정성이 더 필요하지만, 그만큼 실이 걸리지 않고 부드럽게 미끄러지는 평생의 도구가 완성됩니다. 내 취향에 맞는 색상과 향기를 먼저 골라보세요!
@@ -1123,6 +1360,27 @@
     </section>
   </form>
 
+  <div class="sheet" id="woodSheet" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button type="button" class="sheet-close" data-close aria-label="닫기">✕</button>
+      <div class="sheet-body" id="sheetBody">
+        <div class="gallery-wrap">
+          <div class="gallery" id="sheetGallery"></div>
+          <button type="button" class="gallery-nav prev" id="galleryPrev" aria-label="이전 사진">‹</button>
+          <button type="button" class="gallery-nav next" id="galleryNext" aria-label="다음 사진">›</button>
+        </div>
+        <div class="gallery-dots" id="sheetDots"></div>
+        <h3 id="sheetTitle"></h3>
+        <p class="sheet-meta" id="sheetMeta"></p>
+        <div class="sheet-note" id="sheetNote"></div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" id="sheetPick">이 나무로 고르기</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const form = document.getElementById('orderForm');
     const steps = Array.from(document.querySelectorAll('.step'));
@@ -1217,6 +1475,21 @@
       return `${Number(value || 0).toLocaleString('ko-KR')}원`;
     }
 
+    // 나무 카드용: 영어 이름, 한 줄 특징, 사진 폴더와 장수 (web/1.jpg ~ web/N.jpg, web/thumb.jpg)
+    const woodExtras = {
+      흑단: { en: 'Ebony', summary: '깊은 검정과 광택 · 매우 단단해요', dir: '흑단', photos: 3 },
+      녹단: { en: 'Palo Santo', summary: '올리브 녹색으로 변해요 · 은은한 나무 향', dir: '녹단', photos: 1 },
+      혈단: { en: 'Bloodwood', summary: '실 기름을 먹으면 투명한 붉은빛', dir: '혈단', photos: 1 },
+      '스네이크 우드': { en: 'Snakewood', summary: '뱀껍질 무늬 · 가장 귀한 나무', dir: '스네이크우드', photos: 1 },
+      자단: { en: 'Zǐyóulí', summary: '깊은 자주색 · 쓸수록 깊어지는 광택', dir: '자단', photos: 4 },
+      '핑크 아이보리': { en: 'Pink Ivory', summary: '희귀한 핑크빛 · 부드러운 촉감', dir: '핑크아이보리', photos: 3 }
+    };
+
+    function woodPhoto(value, name) {
+      const extra = woodExtras[value];
+      return encodeURI(`나무/나무 종류/${extra.dir}/web/${name}.jpg`);
+    }
+
     function getSetPrice(lengthValue, woodValue) {
       const basicPrices = {
         흑단: 24000,
@@ -1273,6 +1546,10 @@
         step.classList.toggle('active', stepIndex === index);
       });
       currentStep = index;
+      if (steps[index].dataset.step === '4' && changed) {
+        activeWoodSet = firstEmptyWoodSet();
+        renderWoodPanel();
+      }
       const title = steps[index].querySelector('h2')?.textContent.replace(/^\d+\.\s*/, '') || '';
       document.getElementById('progressStep').textContent = index + 1;
       document.getElementById('progressLabel').textContent = title;
@@ -1314,23 +1591,127 @@
         `;
         lengthSetsContainer.appendChild(lengthGroup);
 
-        const woodGroup = document.createElement('div');
-        woodGroup.className = 'set-group';
-        woodGroup.innerHTML = `
-          <div class="set-title">세트 ${setNumber}</div>
-          <div class="set-preview">길이: ${lengthOptions.find((option) => option.value === selectedLengths[index])?.label || '선택 전'}</div>
-          <div class="set-options">
-            ${woodOptions.map((option) => `
-              <button type="button" class="set-option ${selectedWoodTypes[index] === option.value ? 'active' : ''}" data-group="wood" data-index="${index}" data-value="${option.value}">
-                ${option.image ? `<img src="${encodeURI(option.image)}" alt="${option.label}" loading="lazy" />` : ''}
-                <span class="set-option-title">${option.label}</span>${option.caution ? '<span class="caution-badge">⚠ 부러짐 주의</span>' : ''}
-                <span>${option.note}</span>
-              </button>
-            `).join('')}
-          </div>
-        `;
-        woodSetsContainer.appendChild(woodGroup);
       }
+      renderWoodPanel();
+    }
+
+    let activeWoodSet = 0;
+    let sheetWoodValue = null;
+
+    function firstEmptyWoodSet() {
+      const empty = selectedWoodTypes.findIndex((value) => !value);
+      return empty === -1 ? 0 : empty;
+    }
+
+    // 나무 선택: 세트 탭 + 작은 카드 목록 (한 번에 한 세트만)
+    function renderWoodPanel() {
+      const qty = selectedWoodTypes.length || 1;
+      if (activeWoodSet >= qty) activeWoodSet = 0;
+      const index = activeWoodSet;
+      const lengthValue = selectedLengths[index];
+      const lengthLabel = lengthOptions.find((option) => option.value === lengthValue)?.label || '선택 전';
+
+      const tabs = qty > 1 ? `
+        <div class="set-tabs" role="tablist">
+          ${selectedWoodTypes.map((wood, tabIndex) => `
+            <button type="button" class="set-tab ${tabIndex === index ? 'active' : ''} ${wood ? 'done' : ''}" data-tab="${tabIndex}" role="tab" aria-selected="${tabIndex === index}">
+              <span class="set-tab-no">세트 ${tabIndex + 1}</span>
+              <span class="set-tab-val">${wood ? `✓ ${wood}` : '선택 전'}</span>
+            </button>
+          `).join('')}
+        </div>` : '';
+
+      woodSetsContainer.innerHTML = `
+        ${tabs}
+        <p class="wood-set-info"><strong>세트 ${index + 1}</strong> · 길이: ${lengthLabel}${lengthValue === 'retail' ? ' (소매 가격으로 표시)' : ''}</p>
+        <div class="wood-grid">
+          ${woodOptions.map((option) => {
+            const extra = woodExtras[option.value];
+            const selected = selectedWoodTypes[index] === option.value;
+            const price = getSetPrice(lengthValue || 'basic', option.value);
+            return `
+              <div class="wood-card ${selected ? 'active' : ''}">
+                <button type="button" class="wood-pick" data-value="${option.value}" aria-pressed="${selected}">
+                  <span class="wood-thumb">
+                    <img src="${woodPhoto(option.value, 'thumb')}" alt="${option.value}" loading="lazy" />
+                    ${selected ? '<span class="wood-check">✓</span>' : ''}
+                  </span>
+                  <span class="wood-name">${option.value}</span>
+                  <span class="wood-en">${extra.en}</span>
+                  <span class="wood-price">${formatPrice(price)}</span>
+                  ${option.caution ? '<span class="caution-badge">⚠ 부러짐 주의</span>' : ''}
+                  <span class="wood-summary">${extra.summary}</span>
+                </button>
+                <button type="button" class="wood-more" data-value="${option.value}">자세히 보기 ›</button>
+              </div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function pickWood(value) {
+      const qty = selectedWoodTypes.length || 1;
+      const index = activeWoodSet;
+      selectedWoodTypes[index] = value;
+      // 다음 세트가 비어 있으면 자동으로 다음 세트 탭으로
+      let moved = false;
+      if (qty > 1) {
+        const nextEmpty = selectedWoodTypes.findIndex((wood, i) => i > index && !wood);
+        if (nextEmpty !== -1) {
+          activeWoodSet = nextEmpty;
+          moved = true;
+        }
+      }
+      renderWoodPanel();
+      if (moved) {
+        woodSetsContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // 자세히 보기 창
+    const woodSheet = document.getElementById('woodSheet');
+    const sheetGallery = document.getElementById('sheetGallery');
+    const sheetDots = document.getElementById('sheetDots');
+    const galleryPrev = document.getElementById('galleryPrev');
+    const galleryNext = document.getElementById('galleryNext');
+
+    function updateGalleryState() {
+      const count = sheetGallery.children.length;
+      const current = Math.round(sheetGallery.scrollLeft / (sheetGallery.clientWidth || 1));
+      Array.from(sheetDots.children).forEach((dot, i) => dot.classList.toggle('active', i === current));
+      galleryPrev.hidden = count < 2 || current === 0;
+      galleryNext.hidden = count < 2 || current >= count - 1;
+    }
+
+    function openWoodSheet(value) {
+      const option = woodOptions.find((item) => item.value === value);
+      const extra = woodExtras[value];
+      if (!option || !extra) return;
+      sheetWoodValue = value;
+      const qty = selectedWoodTypes.length || 1;
+      const lengthValue = selectedLengths[activeWoodSet];
+      const photos = Array.from({ length: extra.photos }, (_, i) => woodPhoto(value, i + 1));
+
+      sheetGallery.innerHTML = photos.map((src, i) => `<img src="${src}" alt="${value} 사진 ${i + 1}" ${i ? 'loading="lazy"' : ''} />`).join('');
+      sheetDots.innerHTML = photos.length > 1 ? photos.map(() => '<span></span>').join('') : '';
+      sheetGallery.scrollLeft = 0;
+      document.getElementById('sheetTitle').innerHTML = `${value} <small>${extra.en}</small>`;
+      document.getElementById('sheetMeta').innerHTML = `${formatPrice(getSetPrice(lengthValue || 'basic', value))}${option.caution ? ' <span class="caution-badge">⚠ 부러짐 주의</span>' : ''}`;
+      document.getElementById('sheetNote').innerHTML = option.note;
+      const selected = selectedWoodTypes[activeWoodSet] === value;
+      const setText = qty > 1 ? `세트 ${activeWoodSet + 1}에 ` : '';
+      document.getElementById('sheetPick').textContent = selected ? `${setText}선택됨 ✓` : `${setText}이 나무로 고르기`;
+      document.getElementById('sheetBody').scrollTop = 0;
+
+      woodSheet.hidden = false;
+      document.body.classList.add('sheet-open');
+      requestAnimationFrame(updateGalleryState);
+    }
+
+    function closeWoodSheet() {
+      woodSheet.hidden = true;
+      document.body.classList.remove('sheet-open');
+      sheetWoodValue = null;
     }
 
     function formatDate(dateString) {
@@ -1657,30 +2038,47 @@
         option.classList.toggle('active', option === btn);
       });
 
-      const preview = woodSetsContainer.querySelectorAll('.set-group')[index]?.querySelector('.set-preview');
-      if (preview) {
-        const selectedLengthLabel = lengthOptions.find((option) => option.value === btn.dataset.value)?.label || '선택 전';
-        preview.textContent = `길이: ${selectedLengthLabel}`;
-      }
+      renderWoodPanel();
     });
 
     woodSetsContainer.addEventListener('click', (event) => {
-      const btn = event.target.closest('.set-option[data-group="wood"]');
-      if (!btn) return;
-
-      const index = Number(btn.dataset.index);
-      selectedWoodTypes[index] = btn.dataset.value;
-      const options = btn.closest('.set-options').querySelectorAll('.set-option');
-      options.forEach((option) => {
-        option.classList.toggle('active', option === btn);
-      });
-
-      const preview = btn.closest('.set-group').querySelector('.set-preview');
-      if (preview) {
-        const selectedLengthLabel = lengthOptions.find((option) => option.value === selectedLengths[index])?.label || '선택 전';
-        preview.textContent = `길이: ${selectedLengthLabel} / 나무: ${btn.dataset.value}`;
+      const tab = event.target.closest('.set-tab');
+      if (tab) {
+        activeWoodSet = Number(tab.dataset.tab);
+        renderWoodPanel();
+        return;
+      }
+      const more = event.target.closest('.wood-more');
+      if (more) {
+        openWoodSheet(more.dataset.value);
+        return;
+      }
+      const pick = event.target.closest('.wood-pick');
+      if (pick) {
+        pickWood(pick.dataset.value);
       }
     });
+
+    woodSheet.addEventListener('click', (event) => {
+      if (event.target.closest('[data-close]')) closeWoodSheet();
+    });
+    document.getElementById('sheetPick').addEventListener('click', () => {
+      if (sheetWoodValue) pickWood(sheetWoodValue);
+      closeWoodSheet();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !woodSheet.hidden) closeWoodSheet();
+    });
+    sheetGallery.addEventListener('scroll', () => {
+      window.requestAnimationFrame(updateGalleryState);
+    }, { passive: true });
+    galleryPrev.addEventListener('click', () => {
+      sheetGallery.scrollBy({ left: -sheetGallery.clientWidth, behavior: 'smooth' });
+    });
+    galleryNext.addEventListener('click', () => {
+      sheetGallery.scrollBy({ left: sheetGallery.clientWidth, behavior: 'smooth' });
+    });
+
 
     resetBtn.addEventListener('click', resetResults);
     downloadBtn.addEventListener('click', downloadExcel);
