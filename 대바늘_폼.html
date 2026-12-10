@@ -711,7 +711,17 @@
       border: 1px solid var(--accent);
       box-shadow: none;
     }
-    .admin-area { margin-top: 16px; border-style: dashed; }
+    .admin-area { margin-top: 0; border: 2px solid var(--accent); background: #fffaf3; }
+    .admin-tag {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      vertical-align: 2px;
+    }
     @media (min-width: 701px) {
       .result-card { max-width: 620px; margin-left: auto; margin-right: auto; padding: 18px 22px; }
     }
@@ -1347,7 +1357,7 @@
     </section>
 
     <section class="card admin-area" id="adminArea" hidden>
-      <h2>관리자 메뉴</h2>
+      <h2><span class="admin-tag">관리자 모드</span> 관리자 메뉴</h2>
       <p class="small">이 기기에서 제출된 내역만 보여요. 전체 주문은 구글 시트에서 확인하세요.</p>
       <button type="button" class="download-btn" id="downloadBtn">엑셀로 다운로드</button>
       <div class="reset-box">
@@ -2119,7 +2129,10 @@
     }
 
     if (IS_ADMIN) {
+      // 관리자 주소로 들어오면 관리자 메뉴를 맨 위(표지 바로 아래)로
       adminArea.hidden = false;
+      form.insertBefore(adminArea, editBanner);
+      document.title = '[관리자] ' + document.title;
     }
 
     historyList.addEventListener('click', (event) => {
