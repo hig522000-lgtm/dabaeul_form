@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대바늘 만들기 대작전</title>
+  <script>
+    // 없는 주소로 들어오면 빈 페이지 대신 폼으로 보냄 (주소에 wood가 있으면 관리자 모드 유지)
+    (function () {
+      var base = '/dabaeul_form/';
+      var isAdmin = /wood/.test(location.pathname + location.search + location.hash);
+      location.replace(base + '대바늘_폼.html' + (isAdmin ? '?wood' : ''));
+    })();
+  </script>
+</head>
+<body>
+  <p>페이지를 찾을 수 없어 폼으로 이동합니다. 자동으로 이동되지 않으면 <a href="/dabaeul_form/">여기</a>를 눌러주세요.</p>
+</body>
+</html>
