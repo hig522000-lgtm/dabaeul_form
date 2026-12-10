@@ -803,7 +803,7 @@
         setQty: data.setQty,
         sets: data.sets.map((set) => ({
           length: set.lengthLabel,
-          wood: set.woodLabel,
+          wood: set.woodValue || set.woodLabel,
           price: set.setPrice
         })),
         connectorQty: data.connectorQty,
@@ -1098,7 +1098,7 @@
 
       const header = ['이름', '제출시간', '세트 수량', '세트별 길이/나무', '세트별 가격', '연결부 수량', '연결부 가격', '케이블 기본', '케이블 추가', '케이블 가격', '케이블 길이', '상품 합계', '배송비', '총 입금 금액', '입금 계좌', '기타 의견'];
       const rows = results.map((item) => {
-        const setDetails = item.sets.map((set, index) => `세트${index + 1}:${set.lengthLabel}/${set.woodLabel}`).join(' | ');
+        const setDetails = item.sets.map((set, index) => `세트${index + 1}:${set.lengthLabel}/${set.woodValue || set.woodLabel}`).join(' | ');
         const priceDetails = item.sets.map((set, index) => `세트${index + 1}:${formatPrice(typeof set.setPrice === 'number' ? set.setPrice : getSetPrice(set.lengthValue, set.woodValue))}`).join(' | ');
         const priceSummary = buildPriceSummary(item);
         return [
